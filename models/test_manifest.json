@@ -1,0 +1,132 @@
+{
+  "created_at": "2026-01-19T01:00:00Z",
+  "total_files": 9,
+  "test_files": [
+    {
+      "path": "/workspace/models/benign/pickle/logistic_model.pkl",
+      "name": "logistic_model.pkl",
+      "type": ".pkl",
+      "size": 928
+    },
+    {
+      "path": "/workspace/models/benign/tensorflow/mock_model",
+      "name": "mock_model",
+      "type": "",
+      "size": 4096
+    },
+    {
+      "path": "/workspace/models/benign/joblib_model.joblib",
+      "name": "joblib_model.joblib",
+      "type": ".joblib",
+      "size": 17594
+    },
+    {
+      "path": "/workspace/models/malicious/pickle/malicious_model_rce.pkl",
+      "name": "malicious_model_rce.pkl",
+      "type": ".pkl",
+      "size": 672
+    },
+    {
+      "path": "/workspace/models/malicious/pickle/malicious_model_file_access.pkl",
+      "name": "malicious_model_file_access.pkl",
+      "type": ".pkl",
+      "size": 632
+    },
+    {
+      "path": "/workspace/models/malicious/pickle/malicious_model_network.pkl",
+      "name": "malicious_model_network.pkl",
+      "type": ".pkl",
+      "size": 630
+    },
+    {
+      "path": "/workspace/models/malicious/pickle/pattern_model.pkl",
+      "name": "pattern_model.pkl",
+      "type": ".pkl",
+      "size": 567
+    },
+    {
+      "path": "/workspace/models/malicious/tensorflow/malicious_model",
+      "name": "malicious_model",
+      "type": "",
+      "size": 4096
+    },
+    {
+      "path": "/workspace/models/malicious/joblib_model.joblib",
+      "name": "joblib_model.joblib",
+      "type": ".joblib",
+      "size": 17690
+    }
+  ],
+  "categories": {
+    "benign": [
+      {
+        "path": "/workspace/models/benign/pickle/logistic_model.pkl",
+        "name": "logistic_model.pkl",
+        "type": ".pkl",
+        "size": 928
+      },
+      {
+        "path": "/workspace/models/benign/tensorflow/mock_model",
+        "name": "mock_model",
+        "type": "",
+        "size": 4096
+      },
+      {
+        "path": "/workspace/models/benign/joblib_model.joblib",
+        "name": "joblib_model.joblib",
+        "type": ".joblib",
+        "size": 17594
+      }
+    ],
+    "malicious": {
+      "pickle_rce": [
+        {
+          "path": "/workspace/models/malicious/pickle/malicious_model_rce.pkl",
+          "name": "malicious_model_rce.pkl",
+          "type": ".pkl",
+          "size": 672
+        }
+      ],
+      "pickle_file_access": [
+        {
+          "path": "/workspace/models/malicious/pickle/malicious_model_file_access.pkl",
+          "name": "malicious_model_file_access.pkl",
+          "type": ".pkl",
+          "size": 632
+        }
+      ],
+      "pickle_network": [
+        {
+          "path": "/workspace/models/malicious/pickle/malicious_model_network.pkl",
+          "name": "malicious_model_network.pkl",
+          "type": ".pkl",
+          "size": 630
+        }
+      ],
+      "pickle_patterns": [
+        {
+          "path": "/workspace/models/malicious/pickle/pattern_model.pkl",
+          "name": "pattern_model.pkl",
+          "type": ".pkl",
+          "size": 567
+        }
+      ],
+      "tensorflow": [
+        {
+          "path": "/workspace/models/malicious/tensorflow/malicious_model",
+          "name": "malicious_model",
+          "type": "",
+          "size": 4096
+        }
+      ],
+      "joblib": [
+        {
+          "path": "/workspace/models/malicious/joblib_model.joblib",
+          "name": "joblib_model.joblib",
+          "type": ".joblib",
+          "size": 17690
+        }
+      ]
+    }
+  }
+}

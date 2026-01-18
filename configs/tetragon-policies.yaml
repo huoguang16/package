@@ -1,0 +1,133 @@
+# Tetragon配置文件 - ML恶意模型检测专用
+# 用于监控机器学习模型的加载和执行行为
+
+apiVersion: cilium.io/v2alpha1
+kind: TracingPolicy
+metadata:
+  name: ml-malware-detection
+  namespace: ml-security
+spec:
+  # 监控Python进程执行
+  kprobes:
+  - call: "sys_execve"
+    syscall: true
+    args:
+    - index: 0
+      type: "string" # 可执行文件路径
+    - index: 1
+      type: "string" # 参数数组
+      value: "python*"
+  
+  # 监控文件访问模式
+  - call: "do_sys_openat2"
+    args:
+    - index: 0
+      type: "int"
+    - index: 1
+      type: "string" # 文件路径
+    - index: 2
+      type: "string" # 文件类型
+      selectors:
+      - matchPattern: "*.pkl"
+        matchType: "pathPrefix"
+        action: "Follow"
+      - matchPattern: "*.pickle"
+        matchType: "pathPrefix"  
+        action: "Follow"
+      - matchPattern: "*.joblib"
+        matchType: "pathPrefix"
+        action: "Follow"
+      - matchPattern: "*.joblib"
+        matchType: "pathPrefix"
+        action: "Follow"
+  
+  # 监控网络连接（防止数据外泄）
+  - call: "tcp_connect"
+    args:
+    - index: 0
+      type: "sockaddr"
+      selectors:
+      - matchPattern: "10.0.0.*" # 本地地址白名单
+        action: "Follow"
+      - matchPattern: "127.0.0.*" # 本地地址白名单
+        action: "Follow"
+      - matchPattern: "192.168.*" # 私有网络白名单
+        action: "Follow"
+  
+  # 监控危险系统调用
+  - call: "sys_ptrace"
+    args:
+    - index: 0
+      type: "int"
+    - index: 1
+      type: "uint64"
+    selectors:
+    - matchPattern: "*/proc/*/mem"
+      matchType: "pathPrefix"
+      action: "Follow"
+    - matchPattern: "/proc/*/mem"
+      matchType: "pathPrefix"
+      action: "Follow"
+  
+  # 监控进程创建
+  - call: "do_fork"
+    args:
+    - index: 0
+      type: "uint64"
+    - index: 1  
+      type: "uint64"
+    selectors:
+    - matchPattern: "*/bin/sh*"
+      matchType: "pathPrefix"
+      action: "Follow"
+    - matchPattern: "*/bin/bash*"
+      matchType: "pathPrefix"
+      action: "Follow"
+
+---
+# ML模型加载监控策略
+apiVersion: cilium.io/v2alpha1
+kind: TracingPolicy  
+metadata:
+  name: ml-model-loading
+  namespace: ml-security
+spec:
+  kprobes:
+  # 监控Python pickle反序列化
+  - call: "sys_openat"
+    args:
+    - index: 0
+      type: "int"
+    - index: 1  
+      type: "string"
+      selectors:
+      - matchPattern: "pickle.load*"
+        matchType: "function"
+        action: "Follow"
+      - matchPattern: "pickle.loads*"
+        matchType: "function"
+        action: "Follow"
+      - matchPattern: "torch.load*"
+        matchType: "function"
+        action: "Follow"
+      - matchPattern: "joblib.load*"
+        matchType: "function"
+        action: "Follow"
+
+  # 监控TensorFlow模型操作
+  - call: "do_sys_openat"
+    args:
+    - index: 0
+      type: "int"
+    - index: 1
+      type: "string"
+      selectors:
+      - matchPattern: "tf.saved_model*"
+        matchType: "function"
+        action: "Follow"
+      - matchPattern: "tf.keras.models*"
+        matchType: "function"  
+        action: "Follow"
+      - matchPattern: "tf.layers*"
+        matchType: "function"
+        action: "Follow"

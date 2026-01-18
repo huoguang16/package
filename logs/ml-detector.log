@@ -1,0 +1,58 @@
+2026-01-19 01:09:15,073 - ml.detector - INFO - 开始分析模型: /workspace/models/benign/pickle/logistic_model.pkl
+2026-01-19 01:09:15,073 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:16,120 - threat.PickleMalware - ERROR - 动态分析失败: 'float' object has no attribute 'bit_length'
+2026-01-19 01:09:16,120 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:16,125 - ml.detector - INFO - 开始运行时监控
+2026-01-19 01:09:16,125 - ml.detector - INFO - 启动系统监控
+2026-01-19 01:09:16,125 - ml.detector - INFO - 分析完成: /workspace/models/benign/pickle/logistic_model.pkl
+2026-01-19 01:09:16,128 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/pickle/malicious_model_rce.pkl
+2026-01-19 01:09:16,132 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:16,147 - threat.PickleMalware - ERROR - 动态分析失败: 'float' object has no attribute 'bit_length'
+2026-01-19 01:09:16,147 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:16,154 - ml.detector - INFO - 开始运行时监控
+2026-01-19 01:09:16,154 - ml.detector - INFO - 启动系统监控
+2026-01-19 01:09:16,154 - ml.detector - INFO - 分析完成: /workspace/models/malicious/pickle/malicious_model_rce.pkl
+2026-01-19 01:09:41,701 - ml.detector - INFO - 开始分析模型: /workspace/models/benign/pickle/logistic_model.pkl
+2026-01-19 01:09:41,701 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,810 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,813 - ml.detector - INFO - 分析完成: /workspace/models/benign/pickle/logistic_model.pkl
+2026-01-19 01:09:42,814 - ml.detector - INFO - 开始分析模型: /workspace/models/benign/tensorflow/mock_model
+2026-01-19 01:09:42,818 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,827 - threat.PickleMalware - ERROR - 检测过程中出错: [Errno 21] Is a directory: '/workspace/models/benign/tensorflow/mock_model'
+2026-01-19 01:09:42,827 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,832 - threat.TensorFlowMalware - ERROR - SavedModel分析失败: [Errno 21] Is a directory: '/workspace/models/benign/tensorflow/mock_model'
+2026-01-19 01:09:42,834 - threat.TensorFlowMalware - ERROR - 图结构分析失败: [Errno 21] Is a directory: '/workspace/models/benign/tensorflow/mock_model'
+2026-01-19 01:09:42,838 - threat.TensorFlowMalware - ERROR - 自定义操作检测失败: [Errno 21] Is a directory: '/workspace/models/benign/tensorflow/mock_model'
+2026-01-19 01:09:42,840 - ml.detector - INFO - 分析完成: /workspace/models/benign/tensorflow/mock_model
+2026-01-19 01:09:42,844 - ml.detector - INFO - 开始分析模型: /workspace/models/benign/joblib_model.joblib
+2026-01-19 01:09:42,847 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,892 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,895 - ml.detector - INFO - 分析完成: /workspace/models/benign/joblib_model.joblib
+2026-01-19 01:09:42,896 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/pickle/malicious_model_rce.pkl
+2026-01-19 01:09:42,900 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,916 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,920 - ml.detector - INFO - 分析完成: /workspace/models/malicious/pickle/malicious_model_rce.pkl
+2026-01-19 01:09:42,921 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/pickle/malicious_model_file_access.pkl
+2026-01-19 01:09:42,925 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,940 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,944 - ml.detector - INFO - 分析完成: /workspace/models/malicious/pickle/malicious_model_file_access.pkl
+2026-01-19 01:09:42,944 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/pickle/malicious_model_network.pkl
+2026-01-19 01:09:42,949 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,966 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,969 - ml.detector - INFO - 分析完成: /workspace/models/malicious/pickle/malicious_model_network.pkl
+2026-01-19 01:09:42,969 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/pickle/pattern_model.pkl
+2026-01-19 01:09:42,969 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:42,983 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:42,986 - ml.detector - INFO - 分析完成: /workspace/models/malicious/pickle/pattern_model.pkl
+2026-01-19 01:09:42,987 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/tensorflow/malicious_model
+2026-01-19 01:09:42,990 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:43,002 - threat.PickleMalware - ERROR - 检测过程中出错: [Errno 21] Is a directory: '/workspace/models/malicious/tensorflow/malicious_model'
+2026-01-19 01:09:43,002 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:43,014 - threat.TensorFlowMalware - ERROR - SavedModel分析失败: [Errno 21] Is a directory: '/workspace/models/malicious/tensorflow/malicious_model'
+2026-01-19 01:09:43,022 - threat.TensorFlowMalware - ERROR - 图结构分析失败: [Errno 21] Is a directory: '/workspace/models/malicious/tensorflow/malicious_model'
+2026-01-19 01:09:43,028 - threat.TensorFlowMalware - ERROR - 自定义操作检测失败: [Errno 21] Is a directory: '/workspace/models/malicious/tensorflow/malicious_model'
+2026-01-19 01:09:43,029 - ml.detector - INFO - 分析完成: /workspace/models/malicious/tensorflow/malicious_model
+2026-01-19 01:09:43,032 - ml.detector - INFO - 开始分析模型: /workspace/models/malicious/joblib_model.joblib
+2026-01-19 01:09:43,036 - ml.detector - INFO - 运行检测器: PickleMalware
+2026-01-19 01:09:43,054 - ml.detector - INFO - 运行检测器: TensorFlowMalware
+2026-01-19 01:09:43,057 - ml.detector - INFO - 分析完成: /workspace/models/malicious/joblib_model.joblib
